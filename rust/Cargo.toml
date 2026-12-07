@@ -1,0 +1,17 @@
+[package]
+name = "tetralemma_core"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust core for Catuskoti tetralemma solving, Bayesian log-odds belief updating, and sunk-cost purchase linting."
+
+[lib]
+name = "tetralemma_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "tetralemma-worker"
+path = "src/main.rs"
+
+[dependencies]
