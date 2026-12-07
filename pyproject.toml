@@ -43,6 +43,12 @@ dev = [
 tetralemma-sunkcost-gate = "tetralemma_sunkcost_gate.cli:main"
 tetralemma-sunkcost-gate-mcp = "tetralemma_sunkcost_gate.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/tetralemma-sunkcost-gate"
+Repository = "https://github.com/skupriienko/tetralemma-sunkcost-gate.git"
+Interactive_Lab = "https://skupriienko.github.io/tetralemma-sunkcost-gate/"
+Issues = "https://github.com/skupriienko/tetralemma-sunkcost-gate/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
