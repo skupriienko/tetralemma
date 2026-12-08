@@ -1,4 +1,4 @@
-"""tetralemma-sunkcost-gate: Catuskoti tetralemma solver, Bayesian belief updater, and sunk-cost linter."""
+"""tetralemma: Catuskoti tetralemma solver, Bayesian belief updater, and sunk-cost linter."""
 from __future__ import annotations
 
 from .gate import (
@@ -12,7 +12,7 @@ from .gate import (
 from .models import BayesianEvidence, TetralemmaConstraint
 from .rust_core import benchmark_backends, ping_raw, using_rust_backend
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "BayesianEvidence",

@@ -1,7 +1,7 @@
-"""Unit tests for tetralemma-sunkcost-gate."""
+"""Unit tests for tetralemma."""
 from __future__ import annotations
 
-from tetralemma_sunkcost_gate import (
+from tetralemma import (
     BayesianEvidence,
     TetralemmaConstraint,
     audit_decision_gate,

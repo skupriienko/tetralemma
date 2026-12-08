@@ -1,4 +1,4 @@
-"""Command-line interface for tetralemma-sunkcost-gate (9 subcommands)."""
+"""Command-line interface for tetralemma (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +27,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="tetralemma-sunkcost-gate",
+        prog="tetralemma",
         description="Catuskoti tetralemma solver, Bayesian log-odds/Brier updater, and sunk-cost purchase linter.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

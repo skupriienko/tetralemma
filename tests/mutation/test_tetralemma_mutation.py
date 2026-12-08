@@ -1,7 +1,7 @@
-"""Mutation-sensitivity tests for tetralemma-sunkcost-gate."""
+"""Mutation-sensitivity tests for tetralemma."""
 from __future__ import annotations
 
-from tetralemma_sunkcost_gate import lint_sunkcost_purchase, solve_catuskoti_tetralemma
+from tetralemma import lint_sunkcost_purchase, solve_catuskoti_tetralemma
 
 
 def test_mutation_cooling_off_and_abort() -> None:

@@ -1,16 +1,16 @@
-"""Fuzz-style adversarial input tests for tetralemma-sunkcost-gate."""
+"""Fuzz-style adversarial input tests for tetralemma."""
 from __future__ import annotations
 
 import io
 import json
 import random
 
-from tetralemma_sunkcost_gate import (
+from tetralemma import (
     lint_sunkcost_purchase,
     solve_catuskoti_tetralemma,
     update_bayesian_belief,
 )
-from tetralemma_sunkcost_gate.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from tetralemma.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_random_tetralemma_bayes_sunkcost() -> None:

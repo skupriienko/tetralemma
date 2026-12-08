@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from tetralemma_sunkcost_gate.cli import main as cli_main
-from tetralemma_sunkcost_gate.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from tetralemma.cli import main as cli_main
+from tetralemma.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:

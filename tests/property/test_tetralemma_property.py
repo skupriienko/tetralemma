@@ -4,7 +4,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from tetralemma_sunkcost_gate import (
+from tetralemma import (
     lint_sunkcost_purchase,
     solve_catuskoti_tetralemma,
     update_bayesian_belief,

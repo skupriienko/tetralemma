@@ -1,4 +1,4 @@
-"""Typed data models for tetralemma-sunkcost-gate."""
+"""Typed data models for tetralemma."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

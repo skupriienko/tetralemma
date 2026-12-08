@@ -1,11 +1,11 @@
-"""Pure-Python fallback implementation with exact Rust parity for tetralemma-sunkcost-gate."""
+"""Pure-Python fallback implementation with exact Rust parity for tetralemma."""
 from __future__ import annotations
 
 import math
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def ping() -> dict[str, Any]:
