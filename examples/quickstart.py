@@ -1,4 +1,5 @@
 """Quickstart example demonstrating tetralemma solver, Bayesian belief update, and sunk-cost gate."""
+
 from __future__ import annotations
 
 from tetralemma import (

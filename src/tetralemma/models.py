@@ -1,4 +1,5 @@
 """Typed data models for tetralemma."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

@@ -1,4 +1,5 @@
 """Integration tests for 9-command CLI, 8-tool MCP server, 0-Cyrillic, and no-shell-eq."""
+
 from __future__ import annotations
 
 import io
@@ -13,12 +14,19 @@ from tetralemma.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:
     tet_file = tmp_path / "tet.json"
     tet_file.write_text(
-        json.dumps({"option_a": "A", "option_b": "B", "constraints": [{"id": "c1", "satisfies_a": True}]}),
+        json.dumps(
+            {"option_a": "A", "option_b": "B", "constraints": [{"id": "c1", "satisfies_a": True}]}
+        ),
         encoding="utf-8",
     )
     bel_file = tmp_path / "bel.json"
     bel_file.write_text(
-        json.dumps({"prior": 0.5, "likelihoods": [{"evidence": "e1", "p_e_given_h": 0.8, "p_e_given_not_h": 0.2}]}),
+        json.dumps(
+            {
+                "prior": 0.5,
+                "likelihoods": [{"evidence": "e1", "p_e_given_h": 0.8, "p_e_given_not_h": 0.2}],
+            }
+        ),
         encoding="utf-8",
     )
     bundle_file = tmp_path / "bundle.json"

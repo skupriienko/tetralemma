@@ -1,4 +1,5 @@
 """Command-line interface for tetralemma (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -32,7 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_tet = sub.add_parser("solve-tetralemma", help="Solve Option A vs B deadlock across 4 Catuskoti corners")
+    p_tet = sub.add_parser(
+        "solve-tetralemma", help="Solve Option A vs B deadlock across 4 Catuskoti corners"
+    )
     p_tet.add_argument("input_json", type=Path)
     p_tet.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
@@ -40,7 +43,9 @@ def main(argv: list[str] | None = None) -> int:
     p_bel.add_argument("input_json", type=Path)
     p_bel.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_sunk = sub.add_parser("lint-sunkcost", help="Evaluate forward EV ignoring historical sunk spend")
+    p_sunk = sub.add_parser(
+        "lint-sunkcost", help="Evaluate forward EV ignoring historical sunk spend"
+    )
     p_sunk.add_argument("--sunk-spend", type=float, default=0.0)
     p_sunk.add_argument("--future-cost", type=float, required=True)
     p_sunk.add_argument("--expected-value", type=float, required=True)
@@ -52,7 +57,9 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("input_json", type=Path)
     p_aud.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_brier = sub.add_parser("brier-check", help="Compute mean Brier calibration score from JSON pairs")
+    p_brier = sub.add_parser(
+        "brier-check", help="Compute mean Brier calibration score from JSON pairs"
+    )
     p_brier.add_argument("input_json", type=Path)
 
     sub.add_parser("doctor", help="Check Rust worker availability and Rust/Python parity")
@@ -108,7 +115,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "brier-check":
         payload = _read_json_input(args.input_json)
-        pairs = [(float(p[0]), float(p[1])) for p in (payload.get("predictions", []) if isinstance(payload, dict) else payload)]
+        pairs = [
+            (float(p[0]), float(p[1]))
+            for p in (payload.get("predictions", []) if isinstance(payload, dict) else payload)
+        ]
         _emit(score_brier_calibration(pairs))
         return 0
     if args.command == "doctor":

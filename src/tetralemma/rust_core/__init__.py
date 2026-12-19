@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -69,11 +70,7 @@ def update_bayesian_belief_raw(
     if outcome is not None:
         payload["outcome"] = outcome
     res = _dispatch("update_bayesian_belief", payload, backend)
-    return (
-        res
-        if res is not None
-        else fallback.update_bayesian_belief(prior, norm, outcome=outcome)
-    )
+    return res if res is not None else fallback.update_bayesian_belief(prior, norm, outcome=outcome)
 
 
 def lint_sunkcost_purchase_raw(
@@ -111,7 +108,16 @@ def lint_sunkcost_purchase_raw(
 
 def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
     iters = max(1, min(int(iterations), 5000))
-    constraints = [{"id": "c1", "weight": 1.0, "satisfies_a": False, "satisfies_b": False, "separable": True, "invertible": True}]
+    constraints = [
+        {
+            "id": "c1",
+            "weight": 1.0,
+            "satisfies_a": False,
+            "satisfies_b": False,
+            "separable": True,
+            "invertible": True,
+        }
+    ]
     likelihoods = [{"evidence": "test", "p_e_given_h": 0.8, "p_e_given_not_h": 0.2}]
 
     t0 = time.perf_counter()

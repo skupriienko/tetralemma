@@ -58,7 +58,11 @@ constraints = [
     ).to_dict()
 ]
 print(solve_catuskoti_tetralemma("Keep Monolith", "Rewrite Microservices", constraints))
-print(update_bayesian_belief(0.4, [{"evidence": "canary_ok", "p_e_given_h": 0.85, "p_e_given_not_h": 0.2}]))
+print(
+    update_bayesian_belief(
+        0.4, [{"evidence": "canary_ok", "p_e_given_h": 0.85, "p_e_given_not_h": 0.2}]
+    )
+)
 print(lint_sunkcost_purchase(sunk_spend=5000.0, future_cost=600.0, expected_future_value=400.0))
 ```
 

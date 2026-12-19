@@ -1,4 +1,5 @@
 """Fuzz-style adversarial input tests for tetralemma."""
+
 from __future__ import annotations
 
 import io
@@ -27,9 +28,9 @@ def test_fuzz_random_tetralemma_bayes_sunkcost() -> None:
             }
             for i in range(rng.randint(0, 5))
         ]
-        assert solve_catuskoti_tetralemma("X", "Y", constraints, backend="rust") == solve_catuskoti_tetralemma(
-            "X", "Y", constraints, backend="python"
-        )
+        assert solve_catuskoti_tetralemma(
+            "X", "Y", constraints, backend="rust"
+        ) == solve_catuskoti_tetralemma("X", "Y", constraints, backend="python")
 
         liks = [
             {
@@ -40,9 +41,9 @@ def test_fuzz_random_tetralemma_bayes_sunkcost() -> None:
             for i in range(rng.randint(0, 4))
         ]
         prior = rng.uniform(0.01, 0.99)
-        assert update_bayesian_belief(prior, liks, outcome=1, backend="rust") == update_bayesian_belief(
-            prior, liks, outcome=1, backend="python"
-        )
+        assert update_bayesian_belief(
+            prior, liks, outcome=1, backend="rust"
+        ) == update_bayesian_belief(prior, liks, outcome=1, backend="python")
         sunk = rng.uniform(0.0, 5000.0)
         fcost = rng.uniform(0.0, 1000.0)
         fval = rng.uniform(0.0, 1000.0)

@@ -1,4 +1,5 @@
 """Property-based tests (Hypothesis) verifying Rust/Python parity."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -16,7 +17,9 @@ from tetralemma import (
         st.fixed_dictionaries(
             {
                 "id": st.sampled_from(["c1", "c2", "c3"]),
-                "weight": st.floats(min_value=0.1, max_value=10.0, allow_nan=False, allow_infinity=False),
+                "weight": st.floats(
+                    min_value=0.1, max_value=10.0, allow_nan=False, allow_infinity=False
+                ),
                 "satisfies_a": st.booleans(),
                 "satisfies_b": st.booleans(),
                 "separable": st.booleans(),

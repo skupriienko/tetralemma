@@ -1,4 +1,5 @@
 """High-level Catuskoti tetralemma, Bayesian belief, and sunk-cost gate API."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -62,7 +63,9 @@ def score_brier_calibration(predictions: Sequence[tuple[float, float]]) -> dict[
     """Compute mean Brier score over (probability, outcome) pairs."""
     if not predictions:
         return {"ok": True, "count": 0, "mean_brier": 0.0, "grade": "unrated"}
-    total = sum((max(0.0, min(1.0, float(p))) - max(0.0, min(1.0, float(y)))) ** 2 for p, y in predictions)
+    total = sum(
+        (max(0.0, min(1.0, float(p))) - max(0.0, min(1.0, float(y)))) ** 2 for p, y in predictions
+    )
     mean_b = round(total / len(predictions), 4)
     grade = "excellent" if mean_b < 0.1 else ("good" if mean_b < 0.2 else "needs_calibration")
     return {"ok": mean_b < 0.25, "count": len(predictions), "mean_brier": mean_b, "grade": grade}

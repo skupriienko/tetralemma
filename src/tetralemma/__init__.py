@@ -1,4 +1,5 @@
 """tetralemma: Catuskoti tetralemma solver, Bayesian belief updater, and sunk-cost linter."""
+
 from __future__ import annotations
 
 from .gate import (

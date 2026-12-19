@@ -1,4 +1,5 @@
 """Pure-Python fallback implementation with exact Rust parity for tetralemma."""
+
 from __future__ import annotations
 
 import math

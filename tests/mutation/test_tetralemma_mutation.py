@@ -1,4 +1,5 @@
 """Mutation-sensitivity tests for tetralemma."""
+
 from __future__ import annotations
 
 from tetralemma import lint_sunkcost_purchase, solve_catuskoti_tetralemma

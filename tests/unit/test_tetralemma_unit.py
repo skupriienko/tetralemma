@@ -1,4 +1,5 @@
 """Unit tests for tetralemma."""
+
 from __future__ import annotations
 
 from tetralemma import (
@@ -23,7 +24,12 @@ def test_rust_backend_and_tetralemma_parity() -> None:
 
     constraints = [
         TetralemmaConstraint(
-            id="c1", weight=1.0, satisfies_a=False, satisfies_b=False, separable=True, invertible=True
+            id="c1",
+            weight=1.0,
+            satisfies_a=False,
+            satisfies_b=False,
+            separable=True,
+            invertible=True,
         ).to_dict()
     ]
     r_tet = solve_catuskoti_tetralemma("Monolith", "Microservices", constraints, backend="rust")
@@ -59,4 +65,6 @@ def test_bayes_sunkcost_and_audit_parity() -> None:
         "future_cost": 100.0,
         "expected_future_value": 400.0,
     }
-    assert audit_decision_gate(bundle, backend="rust") == audit_decision_gate(bundle, backend="python")
+    assert audit_decision_gate(bundle, backend="rust") == audit_decision_gate(
+        bundle, backend="python"
+    )
