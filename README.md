@@ -4,7 +4,7 @@
 
 Stop defending failing bets and false binary dilemmas. `tetralemma` is a zero-dependency decision gate combining a Nagarjuna Catuskoti four-corner solver, a sequential Bayesian log-odds/Brier belief updater, and a forward-EV sunk-cost linter backed by a Pure Safe Rust worker.
 
-## Why It Exists
+## The Problem: Binary False Dilemmas & Sunk-Cost Escalation
 
 Engineering teams and autonomous agents repeatedly fall into two traps when projects stall:
 1. **Binary False Dilemmas ("Keep A or Rewrite B")** — forcing a choice between two broken options instead of separating scopes (`Both`) or inverting the shared false premise (`Neither`).
@@ -25,6 +25,9 @@ cargo build --manifest-path rust/Cargo.toml --release
 ```
 
 ## Quickstart
+
+See below for `tetralemma` details and runnable verification examples.
+
 
 ### CLI
 
@@ -92,6 +95,18 @@ All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` (`proto
 - **`rust/`**: Pure Safe Rust crate `tetralemma_core` (`#![forbid(unsafe_code)]`, zero external dependencies) and `tetralemma-worker` binary.
 - **`src/tetralemma/cli.py` & `mcp_server.py`**: 9-subcommand CLI and 8-tool stdio JSON-RPC 2.0 MCP server.
 - Full technical contract: [docs/spec.md](docs/spec.md).
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `tetralemma` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
