@@ -24,7 +24,7 @@ License: `Apache-2.0`
 Evaluates constraints (`weight`, `satisfies_a`, `satisfies_b`, `separable`, `invertible`) across four corners:
 - `A`: Commit purely to Option A.
 - `B`: Commit purely to Option B.
-- `Both`: TRIZ temporal/spatial separation of A and B (with `-0.05` penalty when neither A nor B satisfies all weight).
+- `Both`: Structured temporal/spatial separation of A and B (with `-0.05` penalty when neither A nor B satisfies all weight).
 - `Neither`: Invert shared false premise and reframe problem space (with `+0.10` boost when any constraint blocks both A and B).
 
 Corners are scored in `[0.0, 1.0]` (rounded to 4 decimal places) and sorted by `(-score, corner)`.

@@ -491,7 +491,7 @@ pub fn solve_catuskoti_tetralemma(payload: &BTreeMap<String, JsonValue>) -> Json
         (
             s_both,
             "Both",
-            format!("TRIZ temporal/spatial separation of {option_a} and {option_b}"),
+            format!("Structured temporal/spatial separation of {option_a} and {option_b}"),
             "Combines both options across separated scopes or phases",
         ),
         (

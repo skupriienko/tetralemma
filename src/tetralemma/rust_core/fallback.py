@@ -105,7 +105,7 @@ def solve_catuskoti_tetralemma(
         (
             s_both,
             "Both",
-            f"TRIZ temporal/spatial separation of {opt_a} and {opt_b}",
+            f"Structured temporal/spatial separation of {opt_a} and {opt_b}",
             "Combines both options across separated scopes or phases",
         ),
         (
