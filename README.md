@@ -98,14 +98,16 @@ All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` (`proto
 
 ## Competitive Comparison Matrix
 
+| Capability | `tetralemma` | `quatrope/scikit-criteria` | `Valdecy/pyDecision` | `pyMCDM/pyMCDM` | `magery-ai/triz-skill` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Nagarjuna Catuskoti 4-corner solver | Built-in (`solve_catuskoti_tetralemma`) | None | None | None | TRIZ 39x39 matrix |
+| Sequential Bayesian log-odds / Brier | Built-in (`update_bayesian_belief`) | None | None | None | None |
+| Forward-EV sunk-cost linter | Built-in (`lint_sunkcost_purchase`) | None | None | None | None |
+| MCDA ranking (AHP / TOPSIS / VIKOR) | No (4-corner weights) | Built-in (pandas/numpy) | Built-in (70+ methods) | Built-in (TOPSIS/SPOTIS) | None |
+| Runtime dependencies | Zero (`stdlib` + Safe Rust) | NumPy / SciPy / Pandas | NumPy / SciPy / matplotlib | NumPy / SciPy | Agent skill YAML/MD |
+| Stdio MCP server | Built-in (`8` tools) | None | None | None | Skill manifest |
 
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `tetralemma` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for primary sources including Priest (2010), Belnap FDE, and classical MCDA libraries.
 
 
 ## When NOT to Use

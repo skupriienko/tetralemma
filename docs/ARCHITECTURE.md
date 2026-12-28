@@ -2,89 +2,109 @@
 
 ## Overview
 
-`tetralemma` is a deterministic, local-first engineering tool designed to run offline with zero mandatory runtime dependencies. It separates its public CLI / Python SDK / stdio MCP interface from pure evaluation logic so outputs remain reproducible in CI/CD pipelines, interactive agent harnesses, and air-gapped environments.
+`tetralemma` is a zero-dependency decision gate (`dependencies = []`, Python 3.10+) combining a **Nagarjuna Catuskoti four-corner solver**, a **sequential Bayesian log-odds / Brier belief updater**, and a **forward-EV sunk-cost linter**. It is backed by a Pure Safe Rust (`#![forbid(unsafe_code)]`, zero external crates) worker binary (`tetralemma-worker`) with exact-parity pure-Python fallback (`TETRALEMMA_DISABLE_RUST=1`).
 
-## System Context & Dual-Plane Pipeline
+The engine exposes a 9-subcommand CLI (`tetralemma`) and an 8-tool stdio JSON-RPC 2.0 MCP server (`tetralemma-mcp`, `protocolVersion: 2026-07-28`) with zero external network calls.
+
+## Dual-Plane System Architecture
 
 ```text
-  Caller (CLI | Python SDK | Stdio MCP JSON-RPC 2.0)
-                          |
-                          v
-  +--------------------------------------------------+
-  |               Input Validation Layer              |
-  |  (schema checks, bounds, safe path confinement)   |
-  +-------------------------+------------------------+
-                            |
-                            v
-  +--------------------------------------------------+
-  |              Deterministic Core Engine            |
-  |   (pure functions, repeatable scoring / gating)   |
-  +-------------------------+------------------------+
-                            |
-            +---------------+---------------+
-            v                               v
-   [Structured JSON / Exit Code]   [Human Markdown Report]
+  Option A, Option B, Constraints | Bayesian Evidence | Sunk/Future EV
+                                    |
+                                    v
+  +-------------------------------------------------------------------+
+  |     Public Surface: CLI (tetralemma) | Python SDK | MCP (8 tools) |
+  |  solve-tetralemma | update-belief | lint-sunkcost | audit-gate    |
+  |  brier-check | doctor | ping | benchmark | mcp                    |
+  +---------------------------------+---------------------------------+
+                                    |
+                                    v
+  +-------------------------------------------------------------------+
+  |         Gate Orchestration (src/tetralemma/gate.py + models.py)   |
+  |  TetralemmaConstraint  |  BayesianEvidence                        |
+  |  solve_catuskoti_tetralemma() | update_bayesian_belief()          |
+  |  lint_sunkcost_purchase() | score_brier_calibration()             |
+  +---------------------------------+---------------------------------+
+                                    |
+                  +-----------------+-----------------+
+                  v                                   v
+  [tetralemma-worker (Safe Rust)]       [rust_core/fallback.py]
+  (line-delimited JSON stdio IPC)       (exact 1:1 Python parity)
+                  +-----------------+-----------------+
+                                    v
+         Deterministic JSON Decision Gate Output (0 / non-zero)
 ```
 
-## Module Responsibilities
+## Module & Symbol Responsibilities
 
-| Layer | Responsibility | Invariant |
+| Path / Component | Key Symbols | Responsibility |
 | :--- | :--- | :--- |
-| CLI Entrypoint | Argument parsing, exit codes, `--json` output | Deterministic exit `0` (pass) / non-zero (fail) |
-| Python Public API | Typed immutable inputs & structured result objects | Pure functions with no hidden network calls |
-| Core Engine | Domain-specific analysis, gating, or scoring | Reproducible results for identical inputs |
-| MCP Server (where enabled) | Bounded stdio JSON-RPC 2.0 tool exposure | `shell=False`, no ambient remote egress |
+| `src/tetralemma/gate.py` | `solve_catuskoti_tetralemma()`, `update_bayesian_belief()`, `lint_sunkcost_purchase()`, `score_brier_calibration()`, `audit_decision_gate()`, `run_doctor()` | High-level deterministic decision gates orchestrating Catuskoti evaluation, log-odds belief updates, Brier calibration, and forward-EV sunk-cost checks. |
+| `src/tetralemma/models.py` | `TetralemmaConstraint`, `BayesianEvidence` | Typed dataclasses representing constraint satisfaction (`satisfies_a`, `satisfies_b`, `separable`, `invertible`, `weight`) and Bayesian likelihood ratios. |
+| `src/tetralemma/rust_core/worker.py` | Persistent stdio client | Manages `tetralemma-worker` line-delimited JSON IPC with `atexit`/`weakref` process cleanup. |
+| `src/tetralemma/rust_core/fallback.py` | Exact-parity fallback | Pure-Python implementation activated automatically when the Rust binary is absent or `TETRALEMMA_DISABLE_RUST=1`. |
+| `rust/` | `tetralemma_core`, `tetralemma-worker` | `#![forbid(unsafe_code)]`, zero external crates Rust core accelerating deterministic scoring. |
+| `src/tetralemma/cli.py` | `main()` (`9` subcommands) | Deterministic CLI with `--json` output and exit-code gating. |
+| `src/tetralemma/mcp_server.py` | `tetralemma-mcp` (`8` tools) | Newline-delimited JSON-RPC 2.0 stdio MCP server (`protocolVersion: 2026-07-28`). |
 
-## Design Invariants
+## Four-Corner Catuskoti Evaluation Logic
 
-1. **Zero-Egress Default:** All checks run locally without uploading user payloads to external SaaS APIs.
-2. **Fail-Closed Validation:** Malformed or incomplete inputs emit explicit diagnostic messages and non-zero exit codes rather than silent passes.
-3. **Deterministic Serialization:** JSON outputs are stable and diff-friendly for automated regression suites.
-4. **Minimal Dependency Surface:** Relying on the standard library eliminates transitive supply-chain churn and keeps cold-start latency negligible.
-5. **Clear Scope Boundaries:** Non-goals and alternatives are documented explicitly in `README.md` under `When NOT to Use`.
+For any binary dilemma *(Option A vs. Option B)* and weighted `TetralemmaConstraint` set, `solve_catuskoti_tetralemma()` scores all four corners instead of forcing a binary choice:
 
-## Data Flow & Error Handling
+1. **Corner 1 (`A`):** Keep/adopt Option A directly (`satisfies_a == True`).
+2. **Corner 2 (`B`):** Adopt Option B directly (`satisfies_b == True`).
+3. **Corner 3 (`Both`):** Separate scopes so A and B coexist (`separable == True`).
+4. **Corner 4 (`Neither`):** Reject and invert the shared false premise (`invertible == True`).
 
-1. **Ingest:** Accept structured CLI flags, file paths, or JSON payloads from caller or MCP client.
-2. **Validate:** Reject invalid types, out-of-range thresholds, or unsafe paths before running domain logic.
-3. **Evaluate:** Execute deterministic rules/heuristics and record per-check pass/fail evidence.
-4. **Emit:** Return structured JSON for automation or concise Markdown/text for human review.
+## Forward-EV Sunk-Cost Gate
 
-## AIAG-VDA Style FMEA Table
+`lint_sunkcost_purchase()` strictly ignores `sunk_spend` when evaluating future investment decisions and blocks forward spend whenever:
+
+```text
+  expected_future_value - future_cost - opportunity_cost <= 0
+```
+
+## AIAG-VDA FMEA Table
 
 | Failure Mode | Potential Effect | Severity | Cause | Occurrence | Detection | Mitigation |
 | :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| Malformed input payload | Runtime crash or ambiguous result | 6 | Unvalidated user/agent JSON | 4 | Input schema guard | Fail closed with actionable error message |
-| Nondeterministic output | Flaky CI/CD gates | 7 | Unsorted sets or clock/random drift | 3 | Snapshot/repeatability tests | Sort keys/outputs; avoid hidden randomness |
-| Over-scoped automation | Unwanted side effects on repo | 8 | Missing dry-run / read-only boundary | 2 | Automated test suite | Keep core pure and side-effect free |
-| Silent false negative | Defect escapes pre-flight gate | 8 | Weak threshold or skipped rule | 3 | Negative-case unit tests | Assert explicit failure cases in tests |
-| External dependency outage | Tool unusable offline | 5 | Network-bound library calls | 2 | Offline execution check | Zero runtime network dependencies |
+| False binary dilemma forces bad rewrite | Unnecessary migration cost or outage | 8 | Only `A` and `B` evaluated | 4 | `solve_catuskoti_tetralemma()` | Score `Both` (`separable`) and `Neither` (`invertible`) corners |
+| Sunk-cost escalation on failing project | Continued negative-EV spend | 9 | Anchoring on unrecoverable past spend | 4 | `lint_sunkcost_purchase()` | Exclude `sunk_spend` from forward-EV inequality |
+| Orphaned `tetralemma-worker` process | Subprocess leak after host exit | 6 | Unclosed stdio pipe | 3 | Process finalizer | `atexit` + `weakref` cleanup in `rust_core/worker.py` |
+| Uncalibrated confidence probabilities | Overconfident belief updates | 7 | Unchecked prior/likelihood estimates | 3 | `score_brier_calibration()` | Track Brier scores against observed outcomes |
+| Rust worker binary unavailable | Runtime failure on Python-only host | 4 | Installed without Cargo build | 4 | Worker probe | Automatic 1:1 pure-Python fallback (`TETRALEMMA_DISABLE_RUST=1`) |
 
-## Verification & Quality Gates
+## Operational Boundaries & Non-Goals
 
-- Unit and integration tests executed locally via `pytest`.
-- Static linting and formatting checks via `ruff check .` / `ruff format --check .`.
-- Strict documentation and contract checks verified via CI drift gates.
-- End-to-end CLI smoke test confirming deterministic exit codes and clean JSON output.
+- **Not an LP/MILP or Full MCDA Suite:** Evaluates four Catuskoti corners from boolean constraint satisfaction and weights; use **`scikit-criteria`**, **`pyDecision`**, or **`pyMCDM`** for full AHP/TOPSIS/VIKOR ranking.
+- **Not a High-Dimensional Bayesian Network Engine:** `update_bayesian_belief()` assumes conditionally independent 1D evidence items, not arbitrary graphical-model inference.
+- **Not an Estimator for Unquantified Qualitative Bets:** Forward-EV linting is only as accurate as caller-supplied `future_cost` and `expected_future_value` estimates.
 
-## Operational Notes
+## Verification Strategy
 
-- Intended for local developer workstations, CI/CD runners, and stdio MCP agent clients.
-- Requires no background daemon, external database, or cloud account to execute core workflows.
-- When scaling to multi-tenant distributed telemetry or live production traffic switching, pair `tetralemma` with dedicated infrastructure services rather than stretching a local-first gate.
-
-## Security & Threat Model
-
-- **Path Confinement:** File inputs are validated against explicit caller-supplied paths without shell interpolation.
-- **No Ambient Network Calls:** Core evaluation executes offline with zero outbound telemetry or hidden API requests.
-- **Bounded Resource Usage:** Deterministic single-pass algorithms prevent unbounded memory or CPU spikes.
-- **Safe Subprocess Handling:** Where optional workers exist, invocations use `shell=False` and structured JSON-over-stdio.
+- `pytest -q` (with `-W error` and Hypothesis property tests) validates decision gates and fallback parity.
+- `cargo test --manifest-path rust/Cargo.toml -q` verifies the Pure Safe Rust `tetralemma_core` crate.
+- `python examples/quickstart.py` and `tetralemma doctor` confirm end-to-end runtime health.
+- `ruff check .` (`line-length = 100`) and `mypy` enforce static code hygiene.
 
 ## Compatibility & Runtime Matrix
 
 | Environment | Support | Notes |
 | :--- | :--- | :--- |
-| Python 3.10+ / 3.11+ | Primary | Standard library only for core execution |
-| Linux / macOS / Windows | Supported | Pure Python CLI and stdio MCP protocol |
-| CI/CD (GitHub Actions / GitLab) | Supported | Deterministic exit codes and `--json` output |
-| Air-gapped / Offline | Supported | Zero runtime network dependencies |
+| Python 3.10–3.13 | Primary | Zero third-party runtime dependencies (`dependencies = []`) |
+| Rust Worker (`tetralemma-worker`) | Optional | `#![forbid(unsafe_code)]`, zero external crates |
+| CLI (`tetralemma`) | Supported | 9 deterministic subcommands |
+| MCP (`tetralemma-mcp`) | Supported | 8 stdio JSON-RPC 2.0 tools (`2026-07-28`) |
+
+## Detailed Gate & Parity Notes
+
+- **Sequential Log-Odds Updates:** `update_bayesian_belief()` converts priors to log-odds, accumulates likelihood ratios (`p_e_given_h / p_e_given_not_h`), and maps back to calibrated posterior probabilities.
+- **Deterministic Outputs:** Both Rust and pure-Python engines return identical structured JSON across all 9 CLI subcommands and 8 MCP tools.
+- **Zero External Network Calls:** Every decision gate executes 100% offline with zero telemetry or LLM API calls.
+- **Typed Interfaces:** Ships `py.typed` with typed dataclasses (`TetralemmaConstraint`, `BayesianEvidence`) for clean integration into orchestrators.
+- **Apache-2.0 License:** Permissive open-source licensing (`LICENSE`, `NOTICE`) suitable for commercial and research stacks.
+- **Lightweight Packaging:** Installs cleanly with `pip install -e .` without pulling NumPy, SciPy, or PyTorch.
+- **Deterministic Exit Codes:** Returns clean pass/fail exit statuses suited for CI/CD gates and automated agent loops.
+- **Zero Telemetry:** Never transmits decision constraints, priors, or cost estimates outside the local host.
+- **Cross-Platform:** Runs identically on Linux, macOS, and Windows developer workstations.
+- **Clean Separation of Concerns:** Separates domain logic (`gate.py`, `models.py`) from IPC (`rust_core/worker.py`) and CLI/MCP surfaces.
